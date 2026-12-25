@@ -1,6 +1,6 @@
 ---
-import { Font, getImage } from 'astro:assets'
-import heroImage from '../assets/images/hero-treadmill.jpg'
+import { Font } from 'astro:assets'
+import shareImage from '../assets/images/share.jpg'
 import Footer from '../components/layout/Footer.astro'
 import Header from '../components/layout/Header.astro'
 import StructuredData from '../components/layout/StructuredData.astro'
@@ -10,19 +10,12 @@ import '../styles/global.css'
 interface Props {
   title: string
   description: string
+  shareImageAlt: string
 }
 
-const { title, description } = Astro.props
+const { title, description, shareImageAlt } = Astro.props
 
 const pageUrl = new URL(Astro.url.pathname, site.url).href
-const shareImage = await getImage({
-  src: heroImage,
-  width: 1200,
-  height: 630,
-  fit: 'cover',
-  position: 'left top',
-  format: 'jpg',
-})
 const shareImageUrl = new URL(shareImage.src, site.url).href
 ---
 
@@ -42,8 +35,10 @@ const shareImageUrl = new URL(shareImage.src, site.url).href
     <meta property="og:description" content={description} />
     <meta property="og:url" content={pageUrl} />
     <meta property="og:image" content={shareImageUrl} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content={String(shareImage.width)} />
+    <meta property="og:image:height" content={String(shareImage.height)} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content={shareImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

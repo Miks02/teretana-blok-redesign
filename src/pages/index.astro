@@ -15,7 +15,7 @@ import { meta } from '../locales/meta'
 const text = meta.sr
 ---
 
-<BaseLayout title={text.title} description={text.description}>
+<BaseLayout {...text}>
   <Hero />
   <Panel class="z-1 -mt-10 bg-sand text-ink shadow-[0_34px_60px_-34px_rgb(30_4_6/0.7)]">
     <Services />
