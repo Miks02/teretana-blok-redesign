@@ -1,5 +1,7 @@
 ---
 import { Font } from 'astro:assets'
+import Footer from '../components/layout/Footer.astro'
+import Header from '../components/layout/Header.astro'
 import { site } from '../data/site'
 import '../styles/global.css'
 
@@ -23,7 +25,11 @@ const { title, description } = Astro.props
     <link rel="icon" href="/favicon.ico" />
     <Font cssVariable="--font-montserrat" preload />
   </head>
-  <body>
-    <slot />
+  <body class="flex flex-col min-h-screen">
+    <Header />
+    <main class="flex-grow">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>

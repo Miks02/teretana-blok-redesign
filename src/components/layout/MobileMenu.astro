@@ -1,0 +1,25 @@
+---
+import { navigation } from '../../locales/navigation'
+
+const text = navigation.sr
+---
+
+<nav
+  data-menu
+  hidden
+  aria-label={text.mobileMenuLabel}
+  class="absolute inset-x-4 top-21 grid animate-drop rounded-card bg-sand p-2.5 shadow-[0_30px_60px_-16px_rgb(30_4_6/0.7)] lg:hidden"
+>
+  {
+    text.links.map((link) => (
+      <a
+        href={link.href}
+        class="px-4 py-3.25 text-[18px]/[1.6] font-semibold text-ink focus-visible:outline-offset-2 focus-visible:outline-brand"
+      >
+        {link.label}
+      </a>
+    ))
+  }
+</nav>
+
+<script src="../../scripts/menu.js"></script>

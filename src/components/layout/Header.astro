@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets'
+import CloseIcon from '../../assets/icons/close.svg'
+import MenuIcon from '../../assets/icons/menu.svg'
+import PhoneIcon from '../../assets/icons/phone.svg'
+import logo from '../../assets/images/logo.png'
+import { site } from '../../data/site'
+import { navigation } from '../../locales/navigation'
+import Button from '../ui/Button.astro'
+import MobileMenu from './MobileMenu.astro'
+
+const text = navigation.sr
+---
+
+<header data-header class="sticky top-0 z-10 -mb-19 h-19">
+  <div class="mx-auto flex h-full max-w-content items-center justify-between gap-6 px-6">
+    <a href="#vrh" aria-label={text.homeLabel}>
+      <Image src={logo} alt={text.logoAlt} width={148} loading="eager" />
+    </a>
+    <nav data-nav aria-label={text.mainMenuLabel} class="hidden items-center gap-7.5 lg:flex">
+      {
+        text.links.map((link) => (
+          <a
+            href={link.href}
+            class="relative py-3 text-[15px]/[1.6] font-semibold after:absolute after:inset-x-0 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-white after:transition-[scale] after:duration-250 hover:after:scale-x-100 aria-[current=true]:after:scale-x-100"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <Button href={site.phone.href} class="min-h-11 gap-2 px-4.5 text-[15px] font-bold">
+        <PhoneIcon class="size-4.5" aria-hidden="true" />
+        {site.phone.display}
+      </Button>
+    </nav>
+    <Button
+      type="button"
+      data-menu-toggle
+      aria-label={text.menuToggleLabel}
+      aria-expanded="false"
+      class="group size-12 lg:hidden"
+    >
+      <MenuIcon class="size-6 stroke-[2.4] group-aria-expanded:hidden" aria-hidden="true" />
+      <CloseIcon class="hidden size-6 stroke-[2.4] group-aria-expanded:block" aria-hidden="true" />
+    </Button>
+  </div>
+  <MobileMenu />
+</header>
+
+<script src="../../scripts/header.js"></script>
+<script src="../../scripts/nav.js"></script>
+
+<style>
+  header {
+    background: rgb(126 38 43 / 0.3);
+    backdrop-filter: blur(6px);
+    transition:
+      background-color 0.35s,
+      box-shadow 0.35s;
+  }
+
+  header.is-scrolled,
+  header:has([aria-expanded='true']) {
+    background: var(--color-brand-header);
+    box-shadow: 0 12px 30px -14px rgb(30 4 6 / 0.6);
+  }
+</style>

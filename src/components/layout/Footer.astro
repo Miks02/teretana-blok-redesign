@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets'
+import buildingImage from '../../assets/images/building-night.jpg'
+import logo from '../../assets/images/logo.png'
+import { site } from '../../data/site'
+import { footer } from '../../locales/footer'
+
+const text = footer.sr
+---
+
+<footer class="bg-night">
+  <div class="relative h-[clamp(250px,46vw,660px)] overflow-hidden">
+    <Image
+      src={buildingImage}
+      alt={text.imageAlt}
+      layout="full-width"
+      class="h-full object-cover object-[97%_78%]"
+    />
+    <div class="photo-fade absolute inset-0"></div>
+  </div>
+  <div class="mx-auto flex max-w-content flex-wrap items-center justify-between gap-x-10 gap-y-5 px-6 pt-7.5 pb-10">
+    <Image src={logo} alt={text.logoAlt} width={140} />
+    <p class="text-[15px] text-[#e4d6d7]">
+      {text.clubName}, {site.address.street}, {site.address.city}
+    </p>
+  </div>
+</footer>
+
+<style>
+  .photo-fade {
+    background: linear-gradient(
+      180deg,
+      var(--color-brand) 0%,
+      rgb(125 38 43 / 0.86) 16%,
+      rgb(70 18 22 / 0.45) 36%,
+      rgb(18 9 11 / 0) 54%,
+      rgb(18 9 11 / 0) 72%,
+      var(--color-night) 96%
+    );
+  }
+</style>
