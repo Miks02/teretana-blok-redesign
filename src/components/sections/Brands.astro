@@ -1,0 +1,25 @@
+---
+import { brands } from '../../locales/brands'
+
+const text = brands.sr
+const copies = [1, 2, 3, 4]
+---
+
+<section
+  aria-label={text.sectionLabel}
+  class="mt-[clamp(44px,5.4vw,80px)] border-t border-sand-dark py-[clamp(20px,2vw,30px)]"
+>
+  <div class="overflow-hidden mask-x-from-90%">
+    <div class="flex w-max animate-marquee text-[clamp(20px,1.9vw,27px)]/[1.3] font-bold tracking-[-0.03em] whitespace-nowrap text-[#7a6555]">
+      {
+        copies.map((copy) => (
+          <ul aria-hidden={copy > 1 && 'true'} class="flex flex-none gap-18 pr-18">
+            {text.names.map((name) => (
+              <li>{name}</li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+</section>

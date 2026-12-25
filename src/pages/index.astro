@@ -1,4 +1,6 @@
 ---
+import Brands from '../components/sections/Brands.astro'
+import Equipment from '../components/sections/Equipment.astro'
 import Hero from '../components/sections/Hero.astro'
 import Services from '../components/sections/Services.astro'
 import Panel from '../components/ui/Panel.astro'
@@ -12,5 +14,7 @@ const text = meta.sr
   <Hero />
   <Panel class="z-1 -mt-10 bg-sand text-ink shadow-[0_34px_60px_-34px_rgb(30_4_6/0.7)]">
     <Services />
+    <Equipment />
+    <Brands />
   </Panel>
 </BaseLayout>

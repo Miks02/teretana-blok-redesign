@@ -13,6 +13,7 @@
   --color-brand-field: #5f1a22;
   --color-brand-ink: #7c2529;
   --color-sand: #ecd9c3;
+  --color-sand-dark: #dcc6ad;
   --color-sand-light: #f3dcc2;
   --color-cream: #faf3ea;
   --color-ink: #232427;
@@ -27,6 +28,9 @@
 
   --animate-drop: drop 0.2s ease-out;
   --animate-rise: rise 0.8s var(--ease-smooth) backwards;
+  --animate-reveal: rise linear both;
+  --animate-reveal-photo: unfold linear both;
+  --animate-marquee: marquee 48s linear infinite;
 
   @keyframes drop {
     from {
@@ -39,6 +43,19 @@
     from {
       opacity: 0;
       translate: 0 24px;
+    }
+  }
+
+  @keyframes unfold {
+    from {
+      opacity: 0.2;
+      clip-path: inset(14% 0 14% 0 round 10px);
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      translate: -50% 0;
     }
   }
 }
@@ -62,6 +79,22 @@
   :focus-visible {
     outline: 3px solid white;
     outline-offset: 3px;
+  }
+}
+
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    animation: var(--animate-reveal);
+    animation-timeline: view();
+    animation-range: entry 0px entry 160px;
+  }
+}
+
+@utility reveal-photo {
+  @supports (animation-timeline: view()) {
+    animation: var(--animate-reveal-photo);
+    animation-timeline: view();
+    animation-range: entry 0px entry 160px;
   }
 }
 
