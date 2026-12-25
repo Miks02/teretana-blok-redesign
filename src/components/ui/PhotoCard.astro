@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets'
+
+interface Props {
+  image: ImageMetadata
+  alt: string
+  width: number
+  sizes: string
+  imageClass: string
+}
+
+const { image, alt, width, sizes, imageClass } = Astro.props
+---
+
+<div class="group relative reveal-photo overflow-hidden rounded-card">
+  <Image
+    src={image}
+    alt={alt}
+    width={width}
+    sizes={sizes}
+    class:list={[
+      'w-full object-cover transition-[scale] duration-600 ease-smooth group-hover:scale-104',
+      imageClass,
+    ]}
+  />
+  <slot />
+</div>

@@ -23,6 +23,7 @@
   --radius-card: 10px;
 
   --container-content: 1280px;
+  --grid-template-columns-split: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
 
   --ease-smooth: cubic-bezier(0.2, 0.7, 0.2, 1);
 

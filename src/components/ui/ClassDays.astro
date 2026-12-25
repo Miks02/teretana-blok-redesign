@@ -1,0 +1,30 @@
+---
+import { classes } from '../../locales/classes'
+
+interface Props {
+  days: string[]
+}
+
+const { days } = Astro.props
+const { weekdays } = classes.sr
+
+const activeDayNames = weekdays
+  .filter((weekday) => days.includes(weekday.short))
+  .map((weekday) => weekday.name)
+  .join(', ')
+---
+
+<div role="img" aria-label={activeDayNames} class="order-3 flex w-full gap-0.5 sm:order-none sm:w-auto">
+  {
+    weekdays.map(({ short }) => (
+      <span
+        class:list={[
+          'grid size-7.5 place-items-center rounded-control text-[12px] font-bold',
+          days.includes(short) ? 'bg-[#b23b41] text-white' : 'text-[#a3a4aa]',
+        ]}
+      >
+        {short}
+      </span>
+    ))
+  }
+</div>

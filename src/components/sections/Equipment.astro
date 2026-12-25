@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets'
 import AirConditioningIcon from '../../assets/icons/air-conditioning.svg'
 import ProgramIcon from '../../assets/icons/clipboard-list.svg'
 import SchoolIcon from '../../assets/icons/school.svg'
@@ -7,6 +6,7 @@ import TreadmillIcon from '../../assets/icons/treadmill.svg'
 import TrainerIcon from '../../assets/icons/user-check.svg'
 import gymImage from '../../assets/images/gym-floor.jpg'
 import { equipment } from '../../locales/equipment'
+import PhotoCard from '../ui/PhotoCard.astro'
 import SectionTitle from '../ui/SectionTitle.astro'
 
 const text = equipment.sr
@@ -23,17 +23,15 @@ const icons = {
 <section
   id="teretana"
   data-section
-  class="mx-auto grid max-w-content scroll-mt-2.5 grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-center gap-x-[clamp(36px,5vw,72px)] gap-y-9 px-[clamp(16px,2.6vw,40px)] pt-[clamp(52px,7.6vw,112px)]"
+  class="mx-auto grid max-w-content scroll-mt-2.5 grid-cols-split items-center gap-x-[clamp(36px,5vw,72px)] gap-y-9 px-[clamp(16px,2.6vw,40px)] pt-[clamp(52px,7.6vw,112px)]"
 >
-  <div class="group reveal-photo overflow-hidden rounded-card">
-    <Image
-      src={gymImage}
-      alt={text.imageAlt}
-      width={880}
-      sizes="(min-width: 965px) 564px, 100vw"
-      class="aspect-5/4 w-full object-cover object-[60%_50%] transition-[scale] duration-600 ease-smooth group-hover:scale-104"
-    />
-  </div>
+  <PhotoCard
+    image={gymImage}
+    alt={text.imageAlt}
+    width={880}
+    sizes="(min-width: 965px) 564px, 100vw"
+    imageClass="aspect-5/4 object-[60%_50%]"
+  />
   <div class="flex reveal flex-col gap-5.5">
     <SectionTitle>{text.title}</SectionTitle>
     <ul class="flex flex-col font-medium">

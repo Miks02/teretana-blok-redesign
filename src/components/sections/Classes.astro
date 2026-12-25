@@ -1,0 +1,50 @@
+---
+import groupClassImage from '../../assets/images/group-class.jpg'
+import { classes } from '../../locales/classes'
+import ClassDays from '../ui/ClassDays.astro'
+import Panel from '../ui/Panel.astro'
+import PhotoCard from '../ui/PhotoCard.astro'
+import SectionTitle from '../ui/SectionTitle.astro'
+
+const text = classes.sr
+---
+
+<div class="bg-brand-deep">
+  <Panel class="bg-ink">
+    <section
+      id="aerobik"
+      data-section
+      class="mx-auto grid max-w-content scroll-mt-23 grid-cols-split items-center gap-x-[clamp(36px,5vw,72px)] gap-y-9 px-[clamp(16px,2.6vw,40px)] py-[clamp(20px,3vw,44px)]"
+    >
+      <div class="flex reveal flex-col gap-4 py-[clamp(12px,2vw,32px)]">
+        <SectionTitle>{text.title}</SectionTitle>
+        <p class="max-w-[32em] text-[#dcdce0]">{text.description}</p>
+        <ul class="mt-2">
+          {
+            text.schedule.map(({ name, instructor, days, time }) => (
+              <li class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2.5 border-b border-[#45464b] py-4.5 last:border-b-0">
+                <h3 class="flex-[1_1_140px] text-[19px] font-bold tracking-[-0.02em]">
+                  {name}{' '}
+                  {instructor && (
+                    <span class="text-[15px] font-medium tracking-normal text-[#c9cacf]">{instructor}</span>
+                  )}
+                </h3>
+                <ClassDays days={days} />
+                <p class="min-w-29.5 text-right text-[17px] font-bold whitespace-nowrap tabular-nums">
+                  {time}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <PhotoCard
+        image={groupClassImage}
+        alt={text.imageAlt}
+        width={1455}
+        sizes="(min-width: 965px) 1005px, 178vw"
+        imageClass="aspect-square object-[62%_50%]"
+      />
+    </section>
+  </Panel>
+</div>
