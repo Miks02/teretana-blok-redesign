@@ -1,16 +1,25 @@
 ---
 import type { HTMLAttributes } from 'astro/types'
 
-type Props = HTMLAttributes<'a'> & HTMLAttributes<'button'>
+type Props = HTMLAttributes<'a'> &
+  HTMLAttributes<'button'> & {
+    variant?: 'solid' | 'outline'
+  }
 
-const { href, class: className, ...attributes } = Astro.props
+const { href, variant = 'solid', class: className, ...attributes } = Astro.props
 const Tag = href ? 'a' : 'button'
+
+const variantClasses = {
+  solid: 'bg-sand text-brand-ink hover:bg-white',
+  outline: 'text-white inset-ring-[1.5px] inset-ring-white hover:bg-sand hover:text-brand',
+}
 ---
 
 <Tag
   href={href}
   class:list={[
-    'inline-flex cursor-pointer items-center justify-center rounded-control bg-sand text-brand-ink transition-[background-color,translate] duration-200 hover:-translate-y-0.5 hover:bg-white active:translate-y-0',
+    'inline-flex cursor-pointer items-center justify-center rounded-control transition-[background-color,color,translate] duration-200 hover:-translate-y-0.5 active:translate-y-0',
+    variantClasses[variant],
     className,
   ]}
   {...attributes}

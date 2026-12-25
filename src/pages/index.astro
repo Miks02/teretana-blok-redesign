@@ -1,8 +1,11 @@
 ---
+import Hero from '../components/sections/Hero.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { meta } from '../locales/meta'
 
 const text = meta.sr
 ---
 
-<BaseLayout title={text.title} description={text.description} />
+<BaseLayout title={text.title} description={text.description}>
+  <Hero />
+</BaseLayout>

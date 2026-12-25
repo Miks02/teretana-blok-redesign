@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets'
+import ClockIcon from '../../assets/icons/clock.svg'
+import heroImage from '../../assets/images/hero-treadmill.jpg'
+import { site } from '../../data/site'
+import { hero } from '../../locales/hero'
+import Button from '../ui/Button.astro'
+import OpenStatus from '../ui/OpenStatus.astro'
+
+const text = hero.sr
+---
+
+<section id="vrh" aria-label={text.sectionLabel} class="hero relative overflow-hidden">
+  <div class="photo absolute top-15.5 left-0 h-107.5 w-full lg:top-14.5 lg:h-[calc(100%-58px)] lg:w-[74%]">
+    <Image
+      src={heroImage}
+      alt={text.imageAlt}
+      layout="full-width"
+      sizes="(min-width: 941px) 74vw, max(100vw, 650px)"
+      priority
+      class="h-full object-cover object-top-left"
+    />
+    <div class="photo-shade absolute inset-0"></div>
+  </div>
+  <div class="absolute inset-x-0 bottom-0 h-[26%] bg-linear-to-b from-brand/0 to-brand"></div>
+  <div class="grain pointer-events-none absolute inset-0 opacity-50"></div>
+  <div class="relative mx-auto flex max-w-content justify-end px-6 pt-93 pb-35.5 lg:pt-53 lg:pb-56.5">
+    <div class="flex w-full max-w-147.5 flex-col items-start gap-5.5">
+      <h1 class="animate-rise text-[clamp(39px,5vw,72px)]/[1.04] font-bold tracking-[-0.045em] text-balance">
+        {text.title}
+      </h1>
+      <p class="max-w-[27em] animate-rise text-[clamp(17px,1.4vw,20px)]/[1.55] font-medium [animation-delay:0.1s]">
+        {text.description}
+      </p>
+      <div class="mt-2.5 flex animate-rise flex-wrap gap-3 [animation-delay:0.2s]">
+        <Button href="#clanarine" class="min-h-13 px-6 font-semibold">{text.pricesButton}</Button>
+        <Button href={site.phone.href} variant="outline" class="min-h-13 px-6 font-semibold">
+          {text.callButton}
+        </Button>
+      </div>
+      <p class="mt-0.5 flex animate-rise items-center gap-2.5 text-[15px] font-semibold text-sand-light [animation-delay:0.3s]">
+        <ClockIcon class="size-5 stroke-[1.8]" aria-hidden="true" />
+        <OpenStatus />
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background: linear-gradient(180deg, #5a161b 0, var(--color-brand-deep) 420px, var(--color-brand) 100%);
+  }
+
+  .photo {
+    mask-image: linear-gradient(180deg, transparent 0, #000 9%, #000 52%, transparent 98%);
+  }
+
+  .photo-shade {
+    background: radial-gradient(
+      90% 95% at 24% 34%,
+      rgb(44 8 12 / 0.16) 0%,
+      rgb(44 8 12 / 0.42) 52%,
+      rgb(44 8 12 / 0.68) 100%
+    );
+  }
+
+  .grain {
+    background: url('../../assets/images/grain.png');
+    mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 78%, transparent 97%);
+  }
+
+  @media (min-width: 941px) {
+    .hero {
+      background: linear-gradient(90deg, #56151a 0%, var(--color-brand-deep) 36%, var(--color-brand) 74%);
+    }
+
+    .photo {
+      mask-image:
+        linear-gradient(90deg, #000 34%, transparent 94%),
+        linear-gradient(180deg, transparent 0, #000 9%, #000 66%, transparent 98%);
+      mask-composite: intersect;
+    }
+  }
+</style>

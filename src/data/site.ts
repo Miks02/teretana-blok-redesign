@@ -18,6 +18,6 @@ export const site = {
     longitude: 20.3800598,
   },
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=44.8202448,20.3800598',
-  openingHour: 8,
-  closingHour: 23,
+  openingHour: '08',
+  closingHour: '23',
 }

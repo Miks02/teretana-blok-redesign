@@ -1,0 +1,19 @@
+---
+import { site } from '../../data/site'
+import { openStatus } from '../../locales/openStatus'
+
+const text = openStatus.sr
+---
+
+<span
+  data-status
+  data-opening-hour={site.openingHour}
+  data-closing-hour={site.closingHour}
+  data-opens-today={text.opensToday}
+  data-open-now={text.openNow}
+  data-opens-tomorrow={text.opensTomorrow}
+>
+  {text.openingHours}
+</span>
+
+<script src="../../scripts/status.js"></script>
