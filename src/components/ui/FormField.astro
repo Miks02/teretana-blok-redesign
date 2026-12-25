@@ -1,0 +1,133 @@
+---
+interface Props {
+  name: string
+  label: string
+  isMultiline?: boolean
+  placeholder?: string
+  autocomplete?: 'name'
+}
+
+const { name, label, isMultiline = false, placeholder = ' ', autocomplete } = Astro.props
+---
+
+<div class:list={['field', { 'flex-1': isMultiline }]}>
+  {
+    isMultiline ? (
+      <textarea id={name} name={name} rows="2" placeholder={placeholder} />
+    ) : (
+      <input id={name} name={name} type="text" placeholder={placeholder} autocomplete={autocomplete} />
+    )
+  }
+  <span class="icon"><slot /></span>
+  <label for={name}>{label}</label>
+</div>
+
+<style>
+  .field {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    border-radius: var(--radius-control);
+    background: var(--color-brand-field);
+    box-shadow: inset 0 0 0 1px rgb(236 217 195 / 0.26);
+    transition:
+      background-color 0.25s,
+      box-shadow 0.25s;
+  }
+
+  .field:hover,
+  .field:focus-within {
+    box-shadow: inset 0 0 0 1px rgb(236 217 195 / 0.5);
+  }
+
+  .field:focus-within {
+    background: #531319;
+  }
+
+  .field::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: var(--color-sand);
+    scale: 0 1;
+    transform-origin: left;
+    transition: scale 0.4s var(--ease-smooth);
+  }
+
+  .field:focus-within::after {
+    scale: 1 1;
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    font-weight: 500;
+    caret-color: var(--color-sand);
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+    resize: none;
+  }
+
+  input {
+    height: 62px;
+    padding: 22px 18px 4px 56px;
+  }
+
+  textarea {
+    min-height: 104px;
+    padding: 32px 18px 16px 56px;
+  }
+
+  input:-webkit-autofill {
+    -webkit-text-fill-color: white;
+    box-shadow: inset 0 0 0 99px #531319;
+  }
+
+  ::placeholder {
+    color: #dcb5ae;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  :focus::placeholder {
+    opacity: 1;
+  }
+
+  label {
+    position: absolute;
+    top: 19px;
+    left: 56px;
+    color: #f0d9d2;
+    font-weight: 500;
+    line-height: 24px;
+    pointer-events: none;
+    transform-origin: 0 0;
+    transition:
+      transform 0.22s var(--ease-smooth),
+      color 0.22s;
+  }
+
+  :focus ~ label,
+  :not(:placeholder-shown):is(input, textarea) ~ label,
+  input:-webkit-autofill ~ label {
+    color: var(--color-sand);
+    transform: translateY(-10px) scale(0.8);
+  }
+
+  .icon {
+    position: absolute;
+    top: 20px;
+    left: 18px;
+    color: #d3a59c;
+    pointer-events: none;
+    transition:
+      color 0.22s,
+      scale 0.22s var(--ease-smooth);
+  }
+
+  .field:focus-within .icon {
+    color: var(--color-sand);
+    scale: 1.1;
+  }
+</style>

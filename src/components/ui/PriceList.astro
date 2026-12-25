@@ -1,0 +1,56 @@
+---
+interface Props {
+  title: string
+  columns?: string[]
+  rows: { label: string; prices: string[] }[]
+}
+
+const { title, columns = [], rows } = Astro.props
+
+const hasColumns = columns.length > 0
+const priceClasses = [
+  'text-right font-bold',
+  hasColumns ? 'w-21.5 pl-1.5 last:w-28.5' : 'w-px pl-2.5',
+]
+const titleClasses = 'text-[21px]/[1.25] font-bold tracking-[-0.025em] text-brand'
+---
+
+<div class="reveal rounded-card bg-cream p-[clamp(20px,2.2vw,30px)] shadow-paper">
+  {!hasColumns && <h3 class:list={['mb-2.5', titleClasses]}>{title}</h3>}
+  <table class="w-full border-separate border-spacing-0 tabular-nums">
+    {
+      hasColumns && (
+        <thead>
+          <tr class="*:border-b *:border-cream-dark *:pb-2.5 *:align-baseline">
+            <th scope="col" class="text-left">
+              <h3 class={titleClasses}>{title}</h3>
+            </th>
+            {columns.map((column) => (
+              <th scope="col" class:list={['text-[14px]', priceClasses]}>
+                {column}
+              </th>
+            ))}
+          </tr>
+        </thead>
+      )
+    }
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr class="*:border-b *:border-cream-dark *:py-3 *:align-top last:*:border-b-0">
+            <th
+              scope="row"
+              colspan={hasColumns ? columns.length - row.prices.length + 1 : 1}
+              class="text-left font-normal"
+            >
+              {row.label}
+            </th>
+            {row.prices.map((price) => (
+              <td class:list={priceClasses}>{price}</td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

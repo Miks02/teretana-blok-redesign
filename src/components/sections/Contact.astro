@@ -1,0 +1,27 @@
+---
+import { site } from '../../data/site'
+import { contact } from '../../locales/contact'
+import ContactForm from '../ui/ContactForm.astro'
+import MapCard from '../ui/MapCard.astro'
+import SectionTitle from '../ui/SectionTitle.astro'
+
+const text = contact.sr
+---
+
+<section
+  id="kontakt"
+  data-section
+  class="mx-auto grid max-w-content grid-cols-split gap-x-[clamp(36px,5vw,72px)] gap-y-10 px-6 pt-[clamp(52px,7.6vw,112px)] pb-18"
+>
+  <div class="flex reveal flex-col items-start gap-6">
+    <SectionTitle>{text.title}</SectionTitle>
+    <a
+      href={site.phone.href}
+      class="mb-1 text-[clamp(34px,3.8vw,54px)]/[1.1] font-bold tracking-[-0.04em]"
+    >
+      {site.phone.display}
+    </a>
+    <MapCard />
+  </div>
+  <ContactForm />
+</section>

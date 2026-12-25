@@ -1,0 +1,51 @@
+---
+import { prices } from '../../locales/prices'
+
+const { title, columns, rows } = prices.sr.gym
+---
+
+<div class="reveal overflow-x-auto rounded-card bg-cream shadow-paper">
+  <table class="w-full border-separate border-spacing-0 tabular-nums">
+    <thead>
+      <tr class="*:border-b *:border-[#cfb79c]">
+        <th
+          scope="col"
+          class="w-[36%] py-3.25 pr-0.75 pl-3.5 text-left text-[14px] font-bold text-brand sm:px-6 sm:py-5 sm:text-[22px]"
+        >
+          {title}
+        </th>
+        {
+          columns.map(({ group, hours }) => (
+            <th
+              scope="col"
+              class="w-[16%] px-0.75 py-3.25 text-right text-[10.5px]/[1.35] font-bold last:pr-2.75 sm:px-4 sm:py-5 sm:text-[15px]/[1.35] sm:last:pr-6"
+            >
+              {group}
+              <br />
+              {hours}
+            </th>
+          ))
+        }
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr class="*:border-b *:border-cream-dark last:*:border-b-0">
+            <th
+              scope="row"
+              class="py-3.25 pr-0.75 pl-3.5 text-left text-[14px] font-medium sm:px-6 sm:py-4 sm:text-[16px]"
+            >
+              {row.label}
+            </th>
+            {row.prices.map((price) => (
+              <td class="px-0.75 py-3.25 text-right text-[14px] font-bold last:pr-2.75 sm:p-4 sm:text-[20px] sm:last:pr-6">
+                {price}
+              </td>
+            ))}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

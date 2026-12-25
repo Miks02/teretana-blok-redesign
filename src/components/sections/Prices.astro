@@ -1,0 +1,38 @@
+---
+import { prices } from '../../locales/prices'
+import GymPriceTable from '../ui/GymPriceTable.astro'
+import Panel from '../ui/Panel.astro'
+import PriceList from '../ui/PriceList.astro'
+import SectionTitle from '../ui/SectionTitle.astro'
+
+const text = prices.sr
+---
+
+<Panel class="bg-sand text-ink">
+  <section
+    id="clanarine"
+    data-section
+    class="mx-auto flex max-w-content scroll-mt-22 flex-col gap-[clamp(12px,1.4vw,20px)] px-[clamp(16px,2.6vw,40px)] pt-[clamp(40px,6vw,88px)] pb-[clamp(20px,3vw,44px)]"
+  >
+    <div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 pb-3.5">
+      <SectionTitle>{text.title}</SectionTitle>
+      <p class="text-[#5f4d40]">{text.currencyNote}</p>
+    </div>
+    <GymPriceTable />
+    <div class="grid grid-cols-split gap-[clamp(12px,1.4vw,20px)]">
+      <PriceList title={text.aerobics.title} rows={text.aerobics.rows} />
+      <div class="flex flex-col gap-[clamp(12px,1.4vw,20px)]">
+        <div class="flex flex-1 reveal flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-card bg-brand-card p-[clamp(20px,2.2vw,30px)] text-white">
+          <div class="flex-[1_1_200px]">
+            <h3 class="mb-1.5 text-[25px]/[1.2] font-bold tracking-[-0.03em]">{text.allInclusive.title}</h3>
+            <p>{text.allInclusive.description}</p>
+          </div>
+          <p class="text-[56px]/none font-extrabold tracking-[-0.03em] text-sand-light">
+            {text.allInclusive.price}
+          </p>
+        </div>
+        <PriceList title={text.hourly.title} columns={text.hourly.columns} rows={text.hourly.rows} />
+      </div>
+    </div>
+  </section>
+</Panel>

@@ -1,0 +1,32 @@
+---
+import ContactIcon from '../../assets/icons/at.svg'
+import MessageIcon from '../../assets/icons/message.svg'
+import SendIcon from '../../assets/icons/send.svg'
+import UserIcon from '../../assets/icons/user.svg'
+import { contact } from '../../locales/contact'
+import Button from './Button.astro'
+import FormField from './FormField.astro'
+
+const text = contact.sr.form
+const iconClasses = 'size-5.5 stroke-[1.6]'
+---
+
+<form class="flex reveal flex-col gap-3.5 rounded-card bg-brand-deep p-[clamp(20px,2.6vw,36px)] shadow-deep inset-shadow-[0_1px_0_rgb(255_255_255/0.1)]">
+  <h3 class="mb-2 text-[24px]/[1.25] font-bold tracking-[-0.025em]">{text.title}</h3>
+  <FormField name="name" label={text.nameLabel} autocomplete="name">
+    <UserIcon class={iconClasses} aria-hidden="true" />
+  </FormField>
+  <FormField name="contact" label={text.contactLabel}>
+    <ContactIcon class={iconClasses} aria-hidden="true" />
+  </FormField>
+  <FormField name="message" label={text.messageLabel} placeholder={text.messagePlaceholder} isMultiline>
+    <MessageIcon class={iconClasses} aria-hidden="true" />
+  </FormField>
+  <Button type="button" class="group mt-2 min-h-13 gap-2.5 self-start px-6 font-bold">
+    <SendIcon
+      class="size-5 stroke-[1.8] transition-[translate] duration-250 ease-smooth group-hover:translate-x-0.75 group-hover:-translate-y-0.75"
+      aria-hidden="true"
+    />
+    {text.submitButton}
+  </Button>
+</form>

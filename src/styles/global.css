@@ -16,11 +16,15 @@
   --color-sand-dark: #dcc6ad;
   --color-sand-light: #f3dcc2;
   --color-cream: #faf3ea;
+  --color-cream-dark: #e9dac8;
   --color-ink: #232427;
   --color-night: #12090b;
 
   --radius-control: 6px;
   --radius-card: 10px;
+
+  --shadow-deep: 0 30px 60px -28px rgb(40 6 9 / 0.8);
+  --shadow-paper: 0 1px 2px rgb(70 28 16 / 0.08), 0 18px 34px -20px rgb(70 28 16 / 0.35);
 
   --container-content: 1280px;
   --grid-template-columns-split: repeat(auto-fit, minmax(min(100%, 420px), 1fr));

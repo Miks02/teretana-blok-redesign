@@ -1,0 +1,38 @@
+---
+import { site } from '../../data/site'
+
+interface Props {
+  image: string
+}
+
+const { image } = Astro.props
+
+const gym = {
+  '@context': 'https://schema.org',
+  '@type': 'ExerciseGym',
+  name: site.name,
+  url: site.url,
+  image,
+  telephone: site.phone.href.replace('tel:', ''),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.country,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    ...site.coordinates,
+  },
+  hasMap: site.mapUrl,
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: `${site.openingHour}:00`,
+    closes: `${site.closingHour}:00`,
+  },
+}
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(gym)} />
