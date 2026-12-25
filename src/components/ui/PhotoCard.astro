@@ -7,12 +7,13 @@ interface Props {
   width: number
   sizes: string
   imageClass: string
+  class?: string
 }
 
-const { image, alt, width, sizes, imageClass } = Astro.props
+const { image, alt, width, sizes, imageClass, class: className } = Astro.props
 ---
 
-<div class="group relative reveal-photo overflow-hidden rounded-card">
+<div class:list={['group relative reveal-photo overflow-hidden rounded-card', className]}>
   <Image
     src={image}
     alt={alt}

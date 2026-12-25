@@ -1,0 +1,79 @@
+---
+import VolleyballIcon from '../../assets/icons/ball-volleyball.svg'
+import FlameIcon from '../../assets/icons/flame.svg'
+import TableTennisIcon from '../../assets/icons/ping-pong.svg'
+import volleyballImage from '../../assets/images/beach-volleyball.jpg'
+import saunaImage from '../../assets/images/sauna.jpg'
+import tableTennisImage from '../../assets/images/table-tennis.jpg'
+import { site } from '../../data/site'
+import { sports } from '../../locales/sports'
+import PhotoCard from '../ui/PhotoCard.astro'
+import SectionTitle from '../ui/SectionTitle.astro'
+
+const text = sports.sr
+
+const cards = {
+  volleyball: {
+    Icon: VolleyballIcon,
+    image: volleyballImage,
+    sizes: '(min-width: 941px) 965px, max(100vw, 452px)',
+    imageClass: 'object-[62%_50%]',
+    cardClass: 'min-h-[clamp(300px,45vw,640px)] lg:row-span-2',
+  },
+  tableTennis: {
+    Icon: TableTennisIcon,
+    image: tableTennisImage,
+    sizes: '(min-width: 941px) 606px, max(100vw, 377px)',
+    imageClass: 'object-[50%_22%]',
+    cardClass: 'min-h-[clamp(250px,21vw,300px)]',
+  },
+  sauna: {
+    Icon: FlameIcon,
+    image: saunaImage,
+    sizes: '(min-width: 941px) 606px, max(100vw, 377px)',
+    imageClass: 'object-[50%_40%]',
+    cardClass: 'min-h-[clamp(250px,21vw,300px)]',
+  },
+}
+---
+
+<div class="bg-linear-to-b from-brand-deep to-brand">
+  <section
+    id="sport"
+    data-section
+    class="mx-auto flex max-w-content flex-col gap-8 px-6 py-[clamp(52px,7.6vw,112px)]"
+  >
+    <div class="flex reveal flex-wrap items-baseline justify-between gap-x-8 gap-y-2.5">
+      <SectionTitle>{text.title}</SectionTitle>
+      <p class="text-[18px]">
+        {text.reservations}{' '}
+        <a href={site.phone.href} class="font-bold underline">{site.phone.display}</a>
+      </p>
+    </div>
+    <div class="grid gap-[clamp(12px,1.4vw,20px)] lg:grid-cols-2">
+      {
+        text.items.map(({ key, title, description, imageAlt }) => {
+          const { Icon, image, sizes, imageClass, cardClass } = cards[key]
+
+          return (
+            <PhotoCard
+              image={image}
+              alt={imageAlt}
+              width={965}
+              sizes={sizes}
+              imageClass={`absolute inset-0 h-full ${imageClass}`}
+              class={`flex flex-col justify-end p-[clamp(20px,2.2vw,32px)] ${cardClass}`}
+            >
+              <div class="absolute inset-0 bg-linear-to-b from-[#181415]/0 from-34% via-[#181415]/80 via-74% to-[#181415]/92" />
+              <h3 class="relative mb-1.5 flex items-center gap-3 text-[25px]/[1.2] font-bold tracking-[-0.03em]">
+                <Icon class="size-7 flex-none stroke-[1.6]" aria-hidden="true" />
+                {title}
+              </h3>
+              <p class="relative max-w-[32em] text-[16px]/[1.5]">{description}</p>
+            </PhotoCard>
+          )
+        })
+      }
+    </div>
+  </section>
+</div>
