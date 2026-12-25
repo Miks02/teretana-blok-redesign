@@ -1,0 +1,38 @@
+---
+import BarbellIcon from '../../assets/icons/barbell.svg'
+import FlameIcon from '../../assets/icons/flame.svg'
+import TableTennisIcon from '../../assets/icons/ping-pong.svg'
+import StretchingIcon from '../../assets/icons/stretching-2.svg'
+import VolleyballIcon from '../../assets/icons/ball-volleyball.svg'
+import { services } from '../../locales/services'
+import ServiceCard from '../ui/ServiceCard.astro'
+
+const text = services.sr
+
+const icons = {
+  barbell: BarbellIcon,
+  stretching: StretchingIcon,
+  volleyball: VolleyballIcon,
+  tableTennis: TableTennisIcon,
+  flame: FlameIcon,
+}
+---
+
+<section
+  aria-label={text.sectionLabel}
+  class="mx-auto max-w-content px-[clamp(16px,2.6vw,40px)]"
+>
+  <div class="relative top-[clamp(-104px,-7.2vw,-56px)] mb-[clamp(-104px,-7.2vw,-56px)] flex flex-wrap gap-[clamp(10px,1.1vw,16px)]">
+    {
+      text.items.map(({ icon, title, description, href }) => {
+        const Icon = icons[icon]
+
+        return (
+          <ServiceCard href={href} title={title} description={description}>
+            <Icon class="size-10 stroke-[1.4]" aria-hidden="true" />
+          </ServiceCard>
+        )
+      })
+    }
+  </div>
+</section>

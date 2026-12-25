@@ -1,5 +1,7 @@
 ---
 import Hero from '../components/sections/Hero.astro'
+import Services from '../components/sections/Services.astro'
+import Panel from '../components/ui/Panel.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { meta } from '../locales/meta'
 
@@ -8,4 +10,7 @@ const text = meta.sr
 
 <BaseLayout title={text.title} description={text.description}>
   <Hero />
+  <Panel class="z-1 -mt-10 bg-sand text-ink shadow-[0_34px_60px_-34px_rgb(30_4_6/0.7)]">
+    <Services />
+  </Panel>
 </BaseLayout>

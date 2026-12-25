@@ -1,0 +1,11 @@
+---
+interface Props {
+  class?: string
+}
+
+const { class: className } = Astro.props
+---
+
+<div class:list={['relative mx-[clamp(8px,1.4vw,20px)] rounded-[clamp(14px,1.6vw,22px)]', className]}>
+  <slot />
+</div>
