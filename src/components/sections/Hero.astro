@@ -23,7 +23,7 @@ const text = hero.sr
     <div class="photo-shade absolute inset-0"></div>
   </div>
   <div class="absolute inset-x-0 bottom-0 h-[26%] bg-linear-to-b from-brand/0 to-brand"></div>
-  <div class="grain pointer-events-none absolute inset-0 opacity-50"></div>
+  <div class="grain"></div>
   <div class="relative mx-auto flex max-w-content justify-end px-6 pt-93 pb-35.5 lg:pt-53 lg:pb-56.5">
     <div class="flex w-full max-w-147.5 flex-col items-start gap-5.5">
       <h1 class="animate-rise text-[clamp(39px,5vw,72px)]/[1.04] font-bold tracking-[-0.045em] text-balance">
@@ -62,11 +62,6 @@ const text = hero.sr
       rgb(44 8 12 / 0.42) 52%,
       rgb(44 8 12 / 0.68) 100%
     );
-  }
-
-  .grain {
-    background: url('../../assets/images/grain.png');
-    mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 78%, transparent 97%);
   }
 
   @media (min-width: 941px) {

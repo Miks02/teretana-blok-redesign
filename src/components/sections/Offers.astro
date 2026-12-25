@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets'
+import dumbbellsImage from '../../assets/images/dumbbells.jpg'
+import { offers } from '../../locales/offers'
+
+const text = offers.sr
+---
+
+<section
+  aria-label={text.sectionLabel}
+  class="relative mt-[clamp(-64px,-4vw,-28px)] overflow-hidden bg-brand-deep"
+>
+  <Image
+    src={dumbbellsImage}
+    alt={text.imageAlt}
+    layout="full-width"
+    sizes="max(100vw, 1100px)"
+    class="absolute inset-0 h-full object-cover object-[78%_50%] lg:object-[100%_62%]"
+  />
+  <div class="photo-shade absolute inset-0"></div>
+  <div class="grain"></div>
+  <div class="relative mx-auto max-w-content px-6 pt-[clamp(104px,14vw,206px)] pb-[clamp(70px,11vw,164px)]">
+    <div class="grid gap-x-14 gap-y-12 lg:max-w-200 lg:grid-cols-2">
+      {
+        text.items.map(({ value, title, description }) => (
+          <div class="flex reveal flex-col gap-5">
+            <p class="text-[clamp(76px,9.4vw,136px)]/[0.9] font-extrabold tracking-[-0.045em] text-sand-light">
+              {value}
+            </p>
+            <div>
+              <h2 class="mb-1.5 text-[24px]/[1.25] font-bold tracking-[-0.025em]">{title}</h2>
+              <p class="max-w-[26em] text-[17px] text-[#fbecec]">{description}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .photo-shade {
+    background: linear-gradient(
+      180deg,
+      var(--color-brand) 0%,
+      rgb(96 24 30 / 0.72) 16%,
+      rgb(38 9 12 / 0.66) 50%,
+      rgb(74 18 24 / 0.8) 84%,
+      var(--color-brand-deep) 100%
+    );
+  }
+
+  @media (min-width: 941px) {
+    .photo-shade {
+      background:
+        linear-gradient(180deg, var(--color-brand) 0%, rgb(152 50 55 / 0) 24%),
+        linear-gradient(180deg, rgb(116 33 42 / 0) 70%, var(--color-brand-deep) 100%),
+        linear-gradient(
+          90deg,
+          rgb(74 18 24 / 0.94) 0%,
+          rgb(74 18 24 / 0.8) 36%,
+          rgb(58 14 19 / 0.22) 66%,
+          rgb(58 14 19 / 0.04) 100%
+        );
+    }
+  }
+</style>

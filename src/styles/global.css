@@ -82,6 +82,15 @@
   }
 }
 
+@utility grain {
+  position: absolute;
+  inset: 0;
+  background: url('../assets/images/grain.png');
+  mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 78%, transparent 97%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
 @utility reveal {
   @supports (animation-timeline: view()) {
     animation: var(--animate-reveal);
